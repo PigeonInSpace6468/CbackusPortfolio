@@ -1,9 +1,50 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Charles Backus</title><link rel="stylesheet" href="style.css"></head><body>
-<nav><a class="brand" href="index.html">Charles Backus</a><span><a href="index.html">Projects</a><a href="resume.html">Resume</a><a href="about.html">About</a></span></nav>
+<nav><a class="brand" href="index.html">Charles Backus</a><span><a href="index.html">Projects</a><a href="resume.html">Resume</a></span></nav>
 <main><section class="intro"><img class="me" src="images/me.jpg" alt="Charlie Backus"><p>I’m Charlie, a sophomore studying mechanical engineering at Olin College of Engineering.</p></section>
 <h1>Projects</h1>
 <p>Click a project to learn more.</p><div class="filters"><button data-f="all">All</button><button data-f="intern">Internships</button><button data-f="school">School</button><button data-f="team">Student Teams</button></div><div class="grid"><a class="tile" data-c="school" href="airfoil.html"><img src="images/airfoil.jpg" alt=""><span>Airfoil CFD Study</span></a><a class="tile" data-c="school" href="salt-tank.html"><img src="images/salt.jpg" alt=""><span>A-Salt Tanks (PIE)</span></a><a class="tile" data-c="team" href="wing-box.html"><img src="images/wing.jpg" alt=""><span>SUAS Wing Box</span></a><a class="tile" data-c="school" href="jet-engine.html"><img src="images/jet.jpg" alt=""><span>Jet Engine Automata</span></a><a class="tile" data-c="school" href="osprey.html"><img src="images/osprey.jpg" alt=""><span>V-22 Osprey Box</span></a><a class="tile" data-c="school" href="cam.html"><img src="images/cam.jpg" alt=""><span>Slot Machine Cam</span></a><a class="tile logo" data-c="intern" href="mcderrmit.html"><img src="images/McDemotAvaion.jpg" alt=""><span>McDermott Aviation Internship</span></a></div>
 </main><footer><a href="https://www.linkedin.com/in/CharlieBackus">LinkedIn</a> · <a href="mailto:cmbackus64@gmail.com">cmbackus64@gmail.com</a></footer><script>
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>document.querySelectorAll('.tile').forEach(t=>t.hidden=b.dataset.f!='all'&&t.dataset.c!=b.dataset.f))</script></body></html>
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>document.querySelectorAll('.tile').forEach(t=>t.hidden=b.dataset.f!='all'&&t.dataset.c!=b.dataset.f))</script>
+<!-- SUAS plane animation -->
+<style>
+body{padding:0 clamp(60px,4vw,50px)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr))}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#plane{position:absolute;left:0;top:0;width:80px;transition:rotate .25s ease}
+.prop{transform-box:fill-box;transform-origin:center;animation:spin .12s linear infinite}
+@keyframes spin{50%{transform:scaleX(.15)}}
+@media (max-width:600px){#plane{width:40px}}
+@media (prefers-reduced-motion:reduce){#sky{display:none}}
+</style>
+<div id="sky" aria-hidden="true">
+<svg id="plane" viewBox="0 0 100 100">
+ <path d="M50 12 97 68 93 80 62 66H38L7 80 3 68Z" fill="#2b2f36" stroke="#8fa3ba" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M50 8Q64 30 58 70H42Q36 30 50 8Z" fill="#111"/>
+ <path d="M7 62v30M93 62v30M28 40V22M72 40V22" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+ <ellipse class="prop" cx="28" cy="21" rx="17" ry="3" fill="#1d5fa8"/>
+ <ellipse class="prop" cx="72" cy="21" rx="17" ry="3" fill="#1d5fa8"/>
+</svg></div>
+<script>
+(()=>{const p=document.getElementById('plane');
+let last=scrollY, back=false;
+function fly(){
+  if(scrollY!==last){back=scrollY<last;last=scrollY;}
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const t=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  const w=p.clientWidth, left=5, right=document.documentElement.clientWidth-w-5;
+  const bottom=innerHeight-w-5, ctrl=(5-.25*bottom)/.75, u=1-t;
+  const x=left+(right-left)*(3*t*t-2*t*t*t);
+  const y=(u*u*u+t*t*t)*bottom+3*u*t*ctrl;
+  const dx=(right-left)*6*t*u;
+  const dy=3*(t*t-u*u)*bottom+3*(u-t)*ctrl;
+  const dir=back?-1:1;
+  const flare=Math.min(1,Math.max(0,((back?1-t:t)-.75)/.22));
+  const angle=t===0||t===1?0:Math.atan2(dir*dx,-dir*dy)*180/Math.PI*(1-flare);
+  p.style.translate=`${x}px ${y}px`;
+  p.style.rotate=`${angle}deg`;
+}
+addEventListener('scroll',fly,{passive:true});addEventListener('resize',fly);addEventListener('load',fly);fly();})();
+</script>
+</body></html>

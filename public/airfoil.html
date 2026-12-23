@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Airfoil CFD Study | Charles Backus</title><link rel="stylesheet" href="style.css"></head><body>
-<nav><a class="brand" href="index.html">Charles Backus</a><span><a href="index.html">Projects</a><a href="resume.html">Resume</a><a href="about.html">About</a></span></nav>
+<nav><a class="brand" href="index.html">Charles Backus</a><span><a href="index.html">Projects</a><a href="resume.html">Resume</a></span></nav>
 <main><h1>Airfoil CFD Study</h1>
 <img src="images/airfoil.jpg" alt="SimScale particle trace showing pressure around an airfoil">
 <p>A team project testing how well computational fluid dynamics (CFD) predicts airfoil lift and drag. Without a working wind tunnel, we compared our SimScale results with published XFOIL data and thin airfoil theory.</p>
@@ -9,6 +9,11 @@
 <h2>Method</h2><ul><li>Modeled three airfoils in Onshape and exported STEP files to SimScale</li><li>Ran incompressible external flow at 75 m/s and 3° angle of attack (Reynolds number about 1.5 million)</li><li>Calculated thin airfoil theory lift coefficients in MATLAB</li></ul>
 <h2>Results</h2><div style="overflow-x:auto"><table style="margin:auto;text-align:left" cellpadding="8"><tr><td><b>Airfoil</b></td><td><b>SimScale C<sub>L</sub> / C<sub>D</sub></b></td><td><b>XFOIL C<sub>L</sub> / C<sub>D</sub></b></td><td><b>Theory C<sub>L</sub></b></td></tr><tr><td>Wortmann FX 67-K-170</td><td>0.183 / 0.049</td><td>0.9 / 0.010</td><td>0.80</td></tr><tr><td>NACA 23015</td><td>0.095 / 0.035</td><td>0.4 / 0.009</td><td>0.45</td></tr><tr><td>Selig S1223</td><td>0.0002 / 0.00003</td><td>1.6 / 0.014</td><td>1.91</td></tr></table></div>
 <h2>What we learned</h2><p>XFOIL and thin airfoil theory were reasonably close on lift, but our CFD came in far lower for all three airfoils. The near-zero S1223 result points to a likely problem in the simulation setup. Flow separation and turbulence modeling are other possible factors that we have not confirmed.</p>
-<h2>Next steps</h2><ul><li>Check the force reference area, flow direction and mesh refinement</li><li>Run a mesh convergence study</li><li>Repeat at lower wind speeds to see where the methods diverge</li></ul>
+<h2>Future plans</h2>
+<ul>
+<li>Check the force reference areas and confirm that entered values are correct</li>
+<li>Run again at lower Reynolds numbers to see where and if the methods diverge</li>
+<li>Learn xlr5 and compare its results with our CFD and XFOIL data</li>
+</ul>
 <h2>More projects</h2><div class="grid"><a class="tile" href="wing-box.html"><img src="images/wing.jpg" alt=""><span>SUAS Wing Box</span></a><a class="tile" href="salt-tank.html"><img src="images/salt.jpg" alt=""><span>A-Salt Tanks (PIE)</span></a><a class="tile" href="jet-engine.html"><img src="images/jet.jpg" alt=""><span>Jet Engine Automata</span></a><a class="tile" href="osprey.html"><img src="images/osprey.jpg" alt=""><span>V-22 Osprey Box</span></a><a class="tile" href="cam.html"><img src="images/cam.jpg" alt=""><span>Slot Machine Cam</span></a><a class="tile logo" href="mcderrmit.html"><img src="images/McDemotAvaion.jpg" alt=""><span>McDermott Aviation Internship</span></a></div>
 </main><footer><a href="https://www.linkedin.com/in/CharlieBackus">LinkedIn</a> · <a href="mailto:cmbackus64@gmail.com">cmbackus64@gmail.com</a></footer></body></html>
