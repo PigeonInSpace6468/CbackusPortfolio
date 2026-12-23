@@ -9,3 +9,4 @@ main>img,.pics img{display:block;max-width:100%;max-height:32rem;margin:1rem aut
 .intro{text-align:center}.intro .me{display:block;max-width:min(100%,20rem);margin:1rem auto}
 
 .tile.logo{background:#fff}.tile.logo img{object-fit:contain}
+.tile img[src="images/jet.jpg"] { object-position: top; }
